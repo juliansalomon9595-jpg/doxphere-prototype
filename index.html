@@ -5,279 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Doxphere – Save your money, save your dreams</title>
 <style>
-  :root {
-    --bg: #050814;
-    --card: rgba(15, 23, 42, 0.7);
-    --accent: #22d3ee;
-    --text: #f1f5f9;
-    --muted: #94a3b8;
-  }
+  :root { --bg: #050814; --card: rgba(15, 23, 42, 0.7); --accent: #22d3ee; --text: #f1f5f9; --muted: #94a3b8; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(ellipse at 70% 20%, rgba(99,102,241,0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 20% 80%, rgba(34,211,238,0.1) 0%, transparent 50%),
-                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='white' opacity='0.3'/%3E%3C/svg%3E");
-    background-size: cover, cover, 80px 80px;
-    z-index: -1;
-    pointer-events: none;
-  }
-  .shooting-star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    animation: shoot 4s linear infinite;
-  }
-  @keyframes shoot {
-    0% { transform: translate(0,0) scale(1); opacity: 1; }
-    100% { transform: translate(-400px, 200px) scale(0); opacity: 0; }
-  }
-  header {
-    display: flex;
-    align-items: center;
-    padding: 1.5rem 2rem;
-    gap: 0.75rem;
-  }
-  .logo {
-    width: 32px; height: 32px;
-    background: linear-gradient(135deg, #22d3ee, white);
-    border-radius: 50%;
-    position: relative;
-  }
-  .logo::after {
-    content: "";
-    position: absolute;
-    width: 40px; height: 20px;
-    border: 1.5px solid white;
-    border-radius: 50%;
-    top: 4px; left: -4px;
-    transform: rotate(-20deg);
-  }
-  h1 { font-size: 1.4rem; font-weight: 500; letter-spacing: 0.5px; }
-  .slogan {
-    text-align: center;
-    font-size: 1.4rem;
-    margin: 2rem 0 3rem;
-    font-weight: 300;
-  }
-  .categories {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding: 0 2rem;
-    margin-bottom: 4rem;
-  }
-  .card {
-    background: var(--card);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 16px;
-    width: 160px;
-    height: 140px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-  .card:hover, .card.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 20px rgba(34,211,238,0.4);
-  }
+  body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; position: relative; }
+  .space-bg { position: fixed; inset: 0; z-index: -1; background: #050814; overflow: hidden; }
+  .stars { position: absolute; inset: 0; background-image: radial-gradient(1.5px 1.5px at 10% 20%, #fff, transparent), radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.8), transparent), radial-gradient(2px 2px at 40% 15%, #fff, transparent), radial-gradient(1px 1px at 55% 70%, rgba(200,220,255,0.9), transparent), radial-gradient(1.5px 1.5px at 70% 30%, #fff, transparent), radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.7), transparent); background-size: 200px 150px, 250px 180px, 180px 220px, 300px 200px, 220px 160px, 280px 190px; animation: twinkle 3.5s ease-in-out infinite alternate; }
+  .stars-2 { background-size: 120px 100px, 150px 130px; animation: twinkle 2s ease-in-out infinite alternate-reverse; opacity: 0.6; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.3; filter: brightness(0.7); } 50% { opacity: 1; filter: brightness(1.5) contrast(1.3); } }
+  .nebula { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 40% at 15% 70%, rgba(34, 211, 238, 0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 30% at 25% 40%, rgba(99, 102, 241, 0.1) 0%, transparent 50%); }
+  .shooting-star { position: absolute; width: 100px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.9), #fff); filter: blur(0.3px); opacity: 0; animation: shoot 4s ease-out infinite; }
+  .shooting-star::after { content: ''; position: absolute; right: 0; top: -1px; width: 4px; height: 4px; background: #fff; border-radius: 50%; box-shadow: 0 0 6px #fff; }
+  @keyframes shoot { 0% { transform: translateX(-120px) translateY(0) rotate(30deg); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateX(110vw) translateY(200px) rotate(30deg); opacity: 0; } }
+  header { display: flex; align-items: center; padding: 1.5rem 2rem; gap: 0.75rem; }
+  .logo { width: 32px; height: 32px; background: linear-gradient(135deg, #22d3ee, white); border-radius: 50%; position: relative; }
+  .logo::after { content: ""; position: absolute; width: 40px; height: 20px; border: 1.5px solid white; border-radius: 50%; top: 4px; left: -4px; transform: rotate(-20deg); }
+  h1 { font-size: 1.4rem; font-weight: 500; }
+  .slogan { text-align: center; font-size: 1.4rem; margin: 2rem 0 3rem; font-weight: 300; }
+  .categories { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; padding: 0 2rem; }
+  .card { background: var(--card); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; width: 160px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; cursor: pointer; transition: all 0.3s; }
+  .card:hover, .card.active { border-color: var(--accent); box-shadow: 0 0 20px rgba(34,211,238,0.4); }
   .card svg { width: 40px; height: 40px; stroke: white; fill: none; stroke-width: 1.5; }
-  .card span { font-size: 0.95rem; }
-  .footer-nav {
-    text-align: center;
-    color: var(--muted);
-    letter-spacing: 2px;
-    margin-top: auto;
-    padding: 2rem;
-  }
-  .footer-nav span { color: var(--accent); }
+  .footer-nav { text-align: center; color: var(--muted); letter-spacing: 2px; padding: 2rem; }
   .dashboard { display: none; padding: 1.5rem 2rem; }
   .dashboard.active { display: block; }
-  .dash-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1.5rem;
-  }
-  .nav-pills {
-    display: flex;
-    gap: 0.5rem;
-    background: rgba(15,23,42,0.8);
-    padding: 0.4rem;
-    border-radius: 999px;
-  }
-  .nav-pills button {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .nav-pills button.active {
-    background: var(--accent);
-    color: #000;
-  }
-  .metrics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-  }
-  .metric {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .metric h3 { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
-  .metric .value { font-size: 1.6rem; font-weight: 600; }
-  .metric .change { font-size: 0.85rem; }
-  .positive { color: #22c55e; }
-  .negative { color: #ef4444; }
-  .charts {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1rem;
-  }
-  .chart-card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 1rem;
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  @media (max-width: 900px) {
-    .charts { grid-template-columns: 1fr; }
-  }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  .metric { background: var(--card); border-radius: 12px; padding: 1rem; }
+  .positive { color: #22c55e; } .negative { color: #ef4444; }
 </style>
 </head>
 <body>
-<div class="shooting-star" style="top:20%; left:80%; animation-delay:0s;"></div>
-<div class="shooting-star" style="top:40%; left:60%; animation-delay:2s;"></div>
-
+<div class="space-bg">
+  <div class="stars"></div>
+  <div class="stars stars-2"></div>
+  <div class="nebula"></div>
+  <div class="shooting-star" style="top:12%; left:5%; animation-delay:0s;"></div>
+  <div class="shooting-star" style="top:28%; left:15%; animation-delay:1.5s;"></div>
+  <div class="shooting-star" style="top:45%; left:8%; animation-delay:3s;"></div>
+  <div class="shooting-star" style="top:62%; left:20%; animation-delay:4.5s;"></div>
+  <div class="shooting-star" style="top:18%; left:35%; animation-delay:6s;"></div>
+</div>
 <div id="landing">
-  <header>
-    <div class="logo"></div>
-    <h1>Doxphere</h1>
-  </header>
+  <header><div class="logo"></div><h1>Doxphere</h1></header>
   <div class="slogan">Save your money, save your dreams</div>
   <div class="categories">
-    <div class="card" onclick="selectCategory(this, 'Wohnen')">
-      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span>Wohnen</span>
-    </div>
-    <div class="card" onclick="selectCategory(this, 'Mobilität')">
-      <svg viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2M5 17l-1 4h16l-1-4"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
-      <span>Mobilität</span>
-    </div>
-    <div class="card" onclick="selectCategory(this, 'Girokonto')">
-      <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>Girokonto</span>
-    </div>
-    <div class="card" onclick="selectCategory(this, 'Haustiere')">
-      <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4c0 2 2 4 4 4s4-2 4-4a4 4 0 0 0-4-4zM8 10c-2 0-4 2-4 4s2 4 4 4 4-2 4-4-2-4-4-4zm8 0c-2 0-4 2-4 4s2 4 4 4 4-2 4-4-2-4-4-4z"/></svg>
-      <span>Haustiere</span>
-    </div>
+    <div class="card" onclick="selectCategory(this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Wohnen</span></div>
+    <div class="card" onclick="selectCategory(this)"><svg viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2"/></svg><span>Mobilität</span></div>
+    <div class="card" onclick="selectCategory(this)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Girokonto</span></div>
+    <div class="card" onclick="selectCategory(this)"><svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4c0 2 2 4 4 4s4-2 4-4a4 4 0 0 0-4-4z"/></svg><span>Haustiere</span></div>
   </div>
-  <div class="footer-nav">Explore • <span>Discover</span> • Evolve</div>
+  <div class="footer-nav">Explore • Discover • Evolve</div>
 </div>
-
 <div id="dashboard" class="dashboard">
-  <div class="dash-header">
-    <div style="display:flex;align-items:center;gap:0.75rem;">
-      <div class="logo"></div>
-      <div>
-        <div style="font-weight:500;">Doxphere</div>
-        <div style="font-size:0.75rem;color:var(--muted);">Navigate. Optimize. Prosper.</div>
-      </div>
-    </div>
-    <div class="nav-pills">
-      <button class="active">Overview</button>
-      <button>Expenses</button>
-      <button>Savings</button>
-      <button>Insights</button>
-      <button>Goals</button>
-    </div>
-  </div>
-  <h2 style="font-size:2rem; margin-bottom:0.5rem;">Your Financial Universe.<br>Optimized.</h2>
-  <p style="color:var(--muted); margin-bottom:1.5rem;">Track expenses. Unlock potential. Reach your goals.</p>
-  <button style="background:var(--accent); color:#000; border:none; padding:0.6rem 1.2rem; border-radius:999px; margin-bottom:1.5rem; cursor:pointer;">Explore Insights →</button>
+  <header><div class="logo"></div><h1>Doxphere</h1><button onclick="showLanding()" style="margin-left:auto;background:none;border:1px solid var(--accent);color:var(--accent);padding:8px 16px;border-radius:8px;cursor:pointer;">Zurück</button></header>
+  <h2 style="font-size:2rem;margin:1rem 0 0.5rem;">Your Financial Universe.<br>Optimized.</h2>
   <div class="metrics">
-    <div class="metric">
-      <h3>TOTAL EXPENSES</h3>
-      <div class="value">$4,562.48</div>
-      <div class="change negative">↓ 8.7% vs last month</div>
-    </div>
-    <div class="metric">
-      <h3>SAVINGS POTENTIAL</h3>
-      <div class="value positive">$1,842.00</div>
-      <div class="change positive">↑ 12.4% vs last month</div>
-    </div>
-    <div class="metric">
-      <h3>SAVINGS RATE</h3>
-      <div class="value">28%</div>
-      <div class="change positive">↑ 5% vs last month</div>
-    </div>
+    <div class="metric"><div style="font-size:0.8rem;color:var(--muted);">TOTAL EXPENSES</div><div style="font-size:1.6rem;">$4,562.48</div><div class="negative">↓ 8.7% vs last month</div></div>
+    <div class="metric"><div style="font-size:0.8rem;color:var(--muted);">SAVINGS POTENTIAL</div><div style="font-size:1.6rem;" class="positive">$1,842.00</div><div class="positive">↑ 12.4% vs last month</div></div>
+    <div class="metric"><div style="font-size:0.8rem;color:var(--muted);">SAVINGS RATE</div><div style="font-size:1.6rem;">28%</div><div class="positive">↑ 5% vs last month</div></div>
   </div>
-  <div class="charts">
-    <div class="chart-card">
-      <h3 style="margin-bottom:0.75rem;">EXPENSE BREAKDOWN</h3>
-      <div style="display:flex;align-items:center;gap:1rem;">
-        <div style="width:80px;height:80px;border-radius:50%;background:conic-gradient(#22d3ee 0% 30%, #6366f1 30% 55%, #f59e0b 55% 75%, #ef4444 75% 90%, #8b5cf6 90% 100%);"></div>
-        <div style="font-size:0.85rem;">
-          <div>Housing 30%</div>
-          <div>Mobility 25%</div>
-          <div>Dining 20%</div>
-          <div>Other 25%</div>
-        </div>
-      </div>
-    </div>
-    <div class="chart-card">
-      <h3 style="margin-bottom:0.75rem;">SAVINGS POTENTIAL FORECAST</h3>
-      <div style="height:100px;background:linear-gradient(to right, transparent, rgba(34,211,238,0.2)); border-left:2px solid var(--accent); position:relative;">
-        <div style="position:absolute;bottom:0;left:0;right:0;height:60%;border-bottom:2px solid var(--accent);"></div>
-      </div>
-    </div>
-    <div class="chart-card">
-      <h3 style="margin-bottom:0.75rem;">TOP SAVINGS OPPORTUNITIES</h3>
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <div style="width:36px;height:36px;background:rgba(34,211,238,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;">💡</div>
-        <div>
-          <div>Reduce Dining Out</div>
-          <div style="font-size:0.8rem;color:var(--muted);">You could save ~$220/month</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <button onclick="showLanding()" style="margin-top:2rem;background:transparent;border:1px solid var(--accent);color:var(--accent);padding:0.5rem 1rem;border-radius:8px;cursor:pointer;">← Back to Categories</button>
 </div>
-
 <script>
-function selectCategory(el, name) {
+function selectCategory(el) {
   document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
-  setTimeout(() => {
-    document.getElementById('landing').style.display = 'none';
-    document.getElementById('dashboard').classList.add('active');
-  }, 400);
+  setTimeout(() => { document.getElementById('landing').style.display = 'none'; document.getElementById('dashboard').classList.add('active'); }, 400);
 }
 function showLanding() {
   document.getElementById('dashboard').classList.remove('active');
