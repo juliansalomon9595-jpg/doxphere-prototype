@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doxphere WebGL Particles</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+body { margin:0; overflow:hidden; background:#000; color:#fff; font-family:system-ui; }
+#info { position:absolute; top:20px; left:20px; z-index:10; background:rgba(0,0,0,0.5); padding:10px 15px; border-radius:8px; }
+canvas { display:block; }
+</style>
+</head>
+<body>
+<div id="info"><h2>WebGL Partikel-System</h2><p>Dichte Sterne mit Twinkling & Sternschnuppen</p></div>
+<script>
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 2000);
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setClearColor(0x050814);
+document.body.appendChild(renderer.domElement);
+
+// Stars
+const starCount = 8000;
+const positions = new Float32Array(starCount * 3);
+for (let i = 0; i < starCount; i++) {
+  positions[i*3] = (Math.random() - 0.5) * 2000;
+  positions[i*3+1] = (Math.random() - 0.5) * 2000;
+  positions[i*3+2] = (Math.random() - 0.5) * 2000;
+}
+const starGeo = new THREE.BufferGeometry();
+starGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+const starMat = new THREE.PointsMaterial({ color: 0xffffff, size: 1.2, transparent: true, opacity: 0.85 });
+const stars = new THREE.Points(starGeo, starMat);
+scene.add(stars);
+
+// Shooting stars
+const shooters = [];
+function createShooter() {
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0,0,0]), 3));
+  const mat = new THREE.PointsMaterial({ color: 0x22d3ee, size: 4 });
+  const p = new THREE.Points(geo, mat);
+  p.position.set((Math.random()-0.5)*800, (Math.random()-0.5)*400, -600);
+  p.userData.vel = new THREE.Vector3(Math.random()*5+3, Math.random()*1-0.5, 10);
+  scene.add(p);
+  shooters.push(p);
+}
+setInterval(createShooter, 2000);
+
+camera.position.z = 5;
+
+function animate() {
+  requestAnimationFrame(animate);
+  stars.rotation.y += 0.0004;
+  stars.rotation.x += 0.0002;
+  shooters.forEach(s => {
+    s.position.add(s.userData.vel);
+    if (s.position.z > 150) {
+      s.position.set((Math.random()-0.5)*800, (Math.random()-0.5)*400, -800);
+    }
+  });
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+</body>
+</html>
